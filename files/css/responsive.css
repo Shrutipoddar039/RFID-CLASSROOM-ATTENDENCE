@@ -1,0 +1,76 @@
+/* ================================================================
+   CLASSTRACK — Responsive Styles
+   ================================================================ */
+
+/* ── Tablet (≤ 1024px) ────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  :root { --sidebar-width: 230px; }
+
+  .auth-visual-heading { font-size: 2rem; }
+  .rfid-scene { width: 180px; height: 180px; }
+}
+
+/* ── Small Tablet (≤ 900px) ───────────────────────────────────── */
+@media (max-width: 900px) {
+  .auth-wrapper { grid-template-columns: 1fr; }
+  .auth-visual-panel { display: none; }
+  .auth-form-panel { padding: 40px 24px; min-height: 100vh; }
+  
+  .sidebar {
+    transform: translateX(-100%);
+    width: var(--sidebar-width) !important;
+  }
+  .sidebar.mobile-open {
+    transform: translateX(0);
+    box-shadow: var(--shadow-xl);
+  }
+  .topbar, .main-content { left: 0 !important; margin-left: 0 !important; }
+  
+  .sidebar-backdrop {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: calc(var(--z-sidebar) - 5);
+    opacity: 0; pointer-events: none;
+    transition: opacity var(--transition-base);
+  }
+  .sidebar-backdrop.visible { opacity: 1; pointer-events: all; }
+  
+  .content-area { padding: var(--spacing-lg); }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); gap: var(--spacing-md); }
+  .topbar-search { max-width: 220px; }
+}
+
+/* ── Mobile (≤ 640px) ─────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .stats-grid { grid-template-columns: 1fr; }
+  .content-area { padding: var(--spacing-md); }
+  .topbar { padding: 0 var(--spacing-md); }
+  .topbar-search { display: none; }
+  .topbar-user-info { display: none; }
+  
+  .page-header { flex-direction: column; align-items: flex-start; }
+  .page-header-left h2 { font-size: 1.25rem; }
+  
+  .ct-table thead th,
+  .ct-table td { padding: 10px 12px; font-size: 0.8rem; }
+  
+  .auth-form-panel { padding: 32px 20px; }
+  .auth-form-heading h1 { font-size: 1.5rem; }
+
+  .rfid-scan-card { padding: var(--spacing-lg); }
+  .rfid-anim-ring { width: 120px !important; height: 120px !important; }
+  .rfid-anim-inner { width: 70px !important; height: 70px !important; }
+  
+  .reports-chart-grid { grid-template-columns: 1fr !important; }
+  .ct-modal { padding: var(--spacing-lg); }
+  
+  .filter-row { flex-direction: column; }
+  .filter-row > * { width: 100% !important; }
+}
+
+/* ── Topbar search on tablet ──────────────────────────────────── */
+@media (max-width: 768px) {
+  .topbar-search { max-width: 180px; }
+  .topbar-action:not(.always-show) { display: none; }
+  .topbar-action.always-show { display: flex; }
+}
