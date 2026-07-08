@@ -1,0 +1,103 @@
+/* ================================================================
+   CLASSTRACK — Design System Variables
+   ================================================================ */
+
+:root {
+  /* Brand Colors */
+  --primary:       #2563EB;
+  --primary-dark:  #1D4ED8;
+  --primary-light: #DBEAFE;
+  --secondary:     #1E293B;
+  --accent:        #3B82F6;
+
+  /* Semantic Colors */
+  --success:       #22C55E;
+  --success-light: #DCFCE7;
+  --warning:       #F59E0B;
+  --warning-light: #FEF3C7;
+  --danger:        #EF4444;
+  --danger-light:  #FEE2E2;
+  --info:          #06B6D4;
+  --info-light:    #CFFAFE;
+
+  /* Neutrals */
+  --bg:            #F8FAFC;
+  --surface:       #FFFFFF;
+  --surface-2:     #F1F5F9;
+  --border:        #E2E8F0;
+  --border-light:  #F1F5F9;
+
+  /* Text */
+  --text-primary:  #0F172A;
+  --text-secondary:#475569;
+  --text-muted:    #94A3B8;
+  --text-inverse:  #FFFFFF;
+
+  /* Sidebar */
+  --sidebar-bg:    #0F172A;
+  --sidebar-width: 260px;
+  --sidebar-collapsed: 70px;
+
+  /* Typography */
+  --font-base:    'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono:    'Fira Code', 'Courier New', monospace;
+
+  /* Spacing */
+  --spacing-xs:   4px;
+  --spacing-sm:   8px;
+  --spacing-md:   16px;
+  --spacing-lg:   24px;
+  --spacing-xl:   32px;
+  --spacing-2xl:  48px;
+
+  /* Border Radius */
+  --radius-sm:    8px;
+  --radius-md:    12px;
+  --radius-lg:    16px;
+  --radius-xl:    20px;
+  --radius-full:  9999px;
+
+  /* Shadows */
+  --shadow-xs:    0 1px 2px 0 rgba(0,0,0,0.05);
+  --shadow-sm:    0 1px 3px 0 rgba(0,0,0,0.1), 0 1px 2px -1px rgba(0,0,0,0.1);
+  --shadow-md:    0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1);
+  --shadow-lg:    0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.1);
+  --shadow-xl:    0 20px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.1);
+  --shadow-glow:  0 0 0 3px rgba(37,99,235,0.15);
+  --shadow-card:  0 2px 8px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-card-hover: 0 12px 28px rgba(0,0,0,0.12), 0 4px 8px rgba(0,0,0,0.06);
+
+  /* Transitions */
+  --transition-fast:   150ms ease;
+  --transition-base:   250ms ease;
+  --transition-slow:   400ms ease;
+  --transition-spring: 350ms cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Glassmorphism */
+  --glass-bg:      rgba(255,255,255,0.7);
+  --glass-border:  rgba(255,255,255,0.3);
+  --glass-blur:    blur(12px);
+
+  /* Topbar */
+  --topbar-height: 64px;
+
+  /* Z-index layers */
+  --z-base:    1;
+  --z-dropdown:200;
+  --z-sidebar: 300;
+  --z-modal:   400;
+  --z-toast:   500;
+}
+
+/* Dark mode overrides (toggled via JS) */
+[data-theme="dark"] {
+  --bg:            #0F172A;
+  --surface:       #1E293B;
+  --surface-2:     #334155;
+  --border:        #334155;
+  --border-light:  #1E293B;
+  --text-primary:  #F8FAFC;
+  --text-secondary:#CBD5E1;
+  --text-muted:    #64748B;
+  --glass-bg:      rgba(30,41,59,0.85);
+}
