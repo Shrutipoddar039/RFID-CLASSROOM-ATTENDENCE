@@ -10,7 +10,7 @@ const CT_DATA = {
   ],
   // Default Students (in case local storage is empty)
   students: [
-    { id: 1,  rfid: '23BTRIS039', name: 'Shruti Rao',      dept: 'ISE', deptFull: 'Information Science', sem: 6, semFull: '6th Semester', section: 'A', roll: 'IS23039', email: 'shruti@classtrack.demo',   phone: '9876543210', status: 'active' },
+    { id: 1,  rfid: '23BTRIS039', name: 'Shruti Poddar',   dept: 'ISE', deptFull: 'Information Science', sem: 6, semFull: '6th Semester', section: 'A', roll: 'IS23039', email: 'shruti.poddar@classtrack.demo', phone: '9876543210', status: 'active' },
     { id: 2,  rfid: '23BTRIS021', name: 'Aarav Sharma',    dept: 'ECE', deptFull: 'Electronics & Communication', sem: 6, semFull: '6th Semester', section: 'B', roll: 'EC23021', email: 'aarav@classtrack.demo',    phone: '9876543211', status: 'active' },
     { id: 3,  rfid: '23BTRIS045', name: 'Priya Patel',     dept: 'CSE', deptFull: 'Computer Science', sem: 6, semFull: '6th Semester', section: 'A', roll: 'CS23045', email: 'priya@classtrack.demo',    phone: '9876543212', status: 'active' },
     { id: 4,  rfid: '23BTRIS067', name: 'Rohan Verma',     dept: 'MECH', deptFull: 'Mechanical Engineering', sem: 6, semFull: '6th Semester', section: 'C', roll: 'ME23067', email: 'rohan@classtrack.demo',    phone: '9876543213', status: 'active' },
@@ -46,7 +46,7 @@ const CT_DATA = {
   },
   
   notifications: [
-    { icon: 'bi-check-circle-fill text-success', title: 'Attendance Marked', msg: 'Shruti Rao scanned in at 09:02 AM', time: '2m ago' },
+    { icon: 'bi-check-circle-fill text-success', title: 'Attendance Marked', msg: 'Shruti Poddar scanned in at 09:02 AM', time: '2m ago' },
     { icon: 'bi-exclamation-triangle-fill text-warning', title: 'Low Attendance Alert', msg: 'Meera Krishnan below 75% attendance', time: '15m ago' },
     { icon: 'bi-person-plus-fill text-primary', title: 'New Student Added', msg: 'Pooja Iyer added to MECH Sem 6', time: '1h ago' },
     { icon: 'bi-x-circle-fill text-danger', title: 'Invalid RFID Scan', msg: 'Unknown card scanned at 08:55 AM', time: '2h ago' },
