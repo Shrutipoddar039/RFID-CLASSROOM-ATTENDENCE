@@ -618,6 +618,55 @@ const app = {
         </div>
       `).join('');
     }
+    this.videoStream = null;
+  },
+
+  toggleScanner(type) {
+    const manBtn = document.getElementById('btnManualScanner');
+    const camBtn = document.getElementById('btnCameraScanner');
+    const manCon = document.getElementById('manualScannerContainer');
+    const camCon = document.getElementById('cameraScannerContainer');
+
+    if (type === 'manual') {
+      manBtn.classList.add('active');
+      camBtn.classList.remove('active');
+      manCon.style.display = 'block';
+      camCon.style.display = 'none';
+      this.stopCamera();
+    } else {
+      camBtn.classList.add('active');
+      manBtn.classList.remove('active');
+      camCon.style.display = 'block';
+      manCon.style.display = 'none';
+      this.startCamera();
+    }
+  },
+
+  async startCamera() {
+    const video = document.getElementById('cameraPreview');
+    if (!video) return;
+    try {
+      this.videoStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+      video.srcObject = this.videoStream;
+    } catch (err) {
+      console.error("Camera error:", err);
+      showToast('Camera Error', 'Could not access device camera.', 'danger');
+    }
+  },
+
+  stopCamera() {
+    if (this.videoStream) {
+      this.videoStream.getTracks().forEach(track => track.stop());
+      this.videoStream = null;
+    }
+  },
+
+  simulateCameraScan() {
+    if (!CT_DATA.students.length) return;
+    const randomStudent = CT_DATA.students[Math.floor(Math.random() * CT_DATA.students.length)];
+    const rfidInput = document.getElementById('rfidInput');
+    if (rfidInput) rfidInput.value = randomStudent.rfid;
+    this.handleScan();
   },
 
   handleScan() {
@@ -673,7 +722,7 @@ const app = {
           <div class="scan-result-header text-danger animate-fade-in-up">
             <i class="bi bi-x-circle-fill scan-result-icon"></i>
             <div>
-              <div class="scan-result-title" style="font-weight: 700;">Invalid RFID Card</div>
+              <div class="scan-result-title" style="font-weight: 700;">Invalid Student RFID</div>
               <div class="small text-muted" style="font-size: 0.78rem; margin-top: 2px; font-weight: 500;">Student Not Registered</div>
             </div>
           </div>
@@ -767,11 +816,119 @@ const app = {
           </span>
         </td>
         <td>
-          <button class="btn-ct-icon" title="Edit"><i class="bi bi-pencil"></i></button>
+          <button class="btn-ct-icon" title="View Profile" onclick="app.viewStudent('${s.rfid}')"><i class="bi bi-eye"></i></button>
+          <button class="btn-ct-icon ms-1" title="Edit"><i class="bi bi-pencil"></i></button>
           <button class="btn-ct-icon danger ms-1" title="Delete"><i class="bi bi-trash"></i></button>
         </td>
       </tr>
     `).join('');
+  },
+
+  viewStudent(rfid) {
+    const student = CT_DATA.students.find(s => s.rfid === rfid);
+    if (!student) return;
+
+    const totalWorkingDays = 50;
+    const studentLogs = CT_DATA.attendance.filter(a => a.rfid === rfid);
+    const presentDays = studentLogs.filter(a => a.status === 'present').length;
+    const absentDays = totalWorkingDays - presentDays;
+    const attendancePct = Math.round((presentDays / totalWorkingDays) * 100);
+
+    let perfStatus = '';
+    let perfColor = '';
+    if (attendancePct >= 85) { perfStatus = 'Excellent'; perfColor = 'success'; }
+    else if (attendancePct >= 75) { perfStatus = 'Good'; perfColor = 'primary'; }
+    else if (attendancePct >= 65) { perfStatus = 'Average'; perfColor = 'warning'; }
+    else { perfStatus = 'Low Attendance'; perfColor = 'danger'; }
+
+    const content = document.getElementById('studentProfileContent');
+    if (!content) return;
+    
+    content.innerHTML = `
+      <div class="row">
+        <div class="col-md-4 text-center border-end py-3">
+          <div class="ct-avatar ct-avatar-xl mx-auto mb-3" style="background: ${CT_DATA.getDeptColor(student.dept)}; width: 80px; height: 80px; font-size: 2rem;">
+            ${CT_DATA.getInitials(student.name)}
+          </div>
+          <h5 class="fw-bold mb-1">${student.name}</h5>
+          <div class="text-muted small font-monospace mb-2">${student.rfid}</div>
+          <span class="ct-badge ct-badge-${perfColor} mb-3">${perfStatus}</span>
+          
+          <div class="text-start px-3 mt-4" style="font-size: 0.85rem;">
+            <div class="mb-2"><strong>Dept:</strong> ${student.deptFull || student.dept}</div>
+            <div class="mb-2"><strong>Sem:</strong> ${student.semFull || student.sem + 'th'}</div>
+            <div class="mb-2"><strong>Section:</strong> ${student.section || 'A'}</div>
+          </div>
+        </div>
+        <div class="col-md-8 py-3 px-4">
+          <div class="row g-3 mb-4">
+            <div class="col-4">
+              <div class="stat-card p-2 text-center" style="background: rgba(37,99,235,0.05); border:1px solid rgba(37,99,235,0.1);">
+                <div class="text-primary fw-bold fs-4">${attendancePct}%</div>
+                <div class="small text-muted">Attendance</div>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="stat-card p-2 text-center" style="background: rgba(34,197,94,0.05); border:1px solid rgba(34,197,94,0.1);">
+                <div class="text-success fw-bold fs-4">${presentDays}</div>
+                <div class="small text-muted">Present</div>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="stat-card p-2 text-center" style="background: rgba(239,68,68,0.05); border:1px solid rgba(239,68,68,0.1);">
+                <div class="text-danger fw-bold fs-4">${absentDays}</div>
+                <div class="small text-muted">Absent</div>
+              </div>
+            </div>
+          </div>
+          
+          <h6 class="fw-semibold mb-3">Attendance Trend</h6>
+          <div style="height: 150px; position: relative;">
+            <canvas id="studentProfileChart"></canvas>
+          </div>
+          
+          <h6 class="fw-semibold mb-2 mt-4">Recent Scans</h6>
+          <div class="small" style="max-height: 120px; overflow-y: auto;">
+            ${studentLogs.slice(0, 5).map(log => `
+              <div class="d-flex justify-content-between border-bottom py-2">
+                <div><i class="bi bi-calendar me-2 text-muted"></i>${log.date}</div>
+                <div class="text-muted"><i class="bi bi-clock me-1"></i>${log.time}</div>
+              </div>
+            `).join('')}
+            ${studentLogs.length === 0 ? '<div class="text-muted">No recent scans found.</div>' : ''}
+          </div>
+        </div>
+      </div>
+    `;
+
+    openModal('studentProfileModal');
+
+    // Init Chart
+    if (typeof Chart !== 'undefined') {
+      setTimeout(() => {
+        const ctx = document.getElementById('studentProfileChart');
+        if (ctx) {
+          new Chart(ctx, {
+            type: 'bar',
+            data: {
+              labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+              datasets: [{
+                label: 'Present Days',
+                data: [4, 5, 3, 5],
+                backgroundColor: '#2563EB',
+                borderRadius: 4
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: { legend: { display: false } },
+              scales: { y: { beginAtZero: true, max: 5 } }
+            }
+          });
+        }
+      }, 100);
+    }
   },
 
   handleAddStudentSubmit() {

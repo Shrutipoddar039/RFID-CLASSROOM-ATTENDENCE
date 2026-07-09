@@ -3,23 +3,28 @@
    ================================================================ */
 
 const CT_DATA = {
+  // Professor Accounts
+  professors: [
+    { id: 'professor', password: 'prof123', name: 'Dr. Rajesh Kumar', dept: 'CSE', deptFull: 'Computer Science Engineering', email: 'rajesh.kumar@classtrack.edu', phone: '9900112233' },
+    { id: 'prof002',   password: 'pass123',  name: 'Dr. Priya Nair',   dept: 'ECE', deptFull: 'Electronics & Communication',  email: 'priya.nair@classtrack.edu',   phone: '9900112244' },
+  ],
   // Default Students (in case local storage is empty)
   students: [
-    { id: 1,  rfid: '23BTRIS039', name: 'Shruti Rao',      dept: 'ISE', deptFull: 'Information Science', sem: 6, semFull: '6th Semester', roll: 'IS23039', email: 'shruti@classtrack.demo',   phone: '9876543210', status: 'active' },
-    { id: 2,  rfid: '23BTRIS021', name: 'Aarav Sharma',    dept: 'ECE', deptFull: 'Electronics & Communication', sem: 6, semFull: '6th Semester', roll: 'EC23021', email: 'aarav@classtrack.demo',    phone: '9876543211', status: 'active' },
-    { id: 3,  rfid: '23BTRIS045', name: 'Priya Patel',     dept: 'CSE', deptFull: 'Computer Science', sem: 6, semFull: '6th Semester', roll: 'CS23045', email: 'priya@classtrack.demo',    phone: '9876543212', status: 'active' },
-    { id: 4,  rfid: '23BTRIS067', name: 'Rohan Verma',     dept: 'MECH', deptFull: 'Mechanical Engineering', sem: 6, semFull: '6th Semester', roll: 'ME23067', email: 'rohan@classtrack.demo',    phone: '9876543213', status: 'active' },
-    { id: 5,  rfid: '23BTRIS102', name: 'Sneha Reddy',     dept: 'ISE', deptFull: 'Information Science', sem: 6, semFull: '6th Semester', roll: 'IS23102', email: 'sneha@classtrack.demo',    phone: '9876543214', status: 'active' },
-    { id: 6,  rfid: '23BTRIS084', name: 'Karan Singh',     dept: 'IT', deptFull: 'Information Technology', sem: 6, semFull: '6th Semester', roll: 'IT23084', email: 'karan@classtrack.demo',    phone: '9876543215', status: 'active' },
-    { id: 7,  rfid: '23BTRIS002', name: 'Arjun Singh',     dept: 'ECE', deptFull: 'Electronics & Communication', sem: 6, semFull: '6th Semester', roll: 'EC23002', email: 'arjun@classtrack.demo',    phone: '9876543216', status: 'active' },
-    { id: 8,  rfid: '23BTRIS003', name: 'Meera Krishnan',  dept: 'CSE', deptFull: 'Computer Science', sem: 6, semFull: '6th Semester', roll: 'CS23003', email: 'meera@classtrack.demo',    phone: '9876543217', status: 'inactive' },
-    { id: 9,  rfid: '23BTRIS004', name: 'Vikram Patel',    dept: 'MECH', deptFull: 'Mechanical Engineering', sem: 6, semFull: '6th Semester', roll: 'ME23004', email: 'vikram@classtrack.demo',   phone: '9876543218', status: 'active' },
-    { id: 10, rfid: '23BTRIS005', name: 'Aisha Khan',      dept: 'IT', deptFull: 'Information Technology', sem: 6, semFull: '6th Semester', roll: 'IT23005', email: 'aisha@classtrack.demo',    phone: '9876543219', status: 'active' },
-    { id: 11, rfid: '23BTRIS011', name: 'Divya Pillai',    dept: 'CSE', deptFull: 'Computer Science', sem: 6, semFull: '6th Semester', roll: 'CS23011', email: 'divya@classtrack.demo',    phone: '9876543220', status: 'active' },
-    { id: 12, rfid: '23BTRIS012', name: 'Ananya Bose',     dept: 'ECE', deptFull: 'Electronics & Communication', sem: 6, semFull: '6th Semester', roll: 'EC23012', email: 'ananya@classtrack.demo',   phone: '9876543221', status: 'active' },
-    { id: 13, rfid: '23BTRIS013', name: 'Siddharth Joshi', dept: 'IT', deptFull: 'Information Technology', sem: 6, semFull: '6th Semester', roll: 'IT23013', email: 'siddharth@classtrack.demo',phone: '9876543222', status: 'active' },
-    { id: 14, rfid: '23BTRIS014', name: 'Pooja Iyer',      dept: 'MECH', deptFull: 'Mechanical Engineering', sem: 6, semFull: '6th Semester', roll: 'ME23014', email: 'pooja@classtrack.demo',    phone: '9876543223', status: 'inactive' },
-    { id: 15, rfid: '23BTRIS015', name: 'Nivedita Roy',    dept: 'CSE', deptFull: 'Computer Science', sem: 6, semFull: '6th Semester', roll: 'CS23015', email: 'nivedita@classtrack.demo', phone: '9876543224', status: 'active' },
+    { id: 1,  rfid: '23BTRIS039', name: 'Shruti Rao',      dept: 'ISE', deptFull: 'Information Science', sem: 6, semFull: '6th Semester', section: 'A', roll: 'IS23039', email: 'shruti@classtrack.demo',   phone: '9876543210', status: 'active' },
+    { id: 2,  rfid: '23BTRIS021', name: 'Aarav Sharma',    dept: 'ECE', deptFull: 'Electronics & Communication', sem: 6, semFull: '6th Semester', section: 'B', roll: 'EC23021', email: 'aarav@classtrack.demo',    phone: '9876543211', status: 'active' },
+    { id: 3,  rfid: '23BTRIS045', name: 'Priya Patel',     dept: 'CSE', deptFull: 'Computer Science', sem: 6, semFull: '6th Semester', section: 'A', roll: 'CS23045', email: 'priya@classtrack.demo',    phone: '9876543212', status: 'active' },
+    { id: 4,  rfid: '23BTRIS067', name: 'Rohan Verma',     dept: 'MECH', deptFull: 'Mechanical Engineering', sem: 6, semFull: '6th Semester', section: 'C', roll: 'ME23067', email: 'rohan@classtrack.demo',    phone: '9876543213', status: 'active' },
+    { id: 5,  rfid: '23BTRIS102', name: 'Sneha Reddy',     dept: 'ISE', deptFull: 'Information Science', sem: 6, semFull: '6th Semester', section: 'A', roll: 'IS23102', email: 'sneha@classtrack.demo',    phone: '9876543214', status: 'active' },
+    { id: 6,  rfid: '23BTRIS084', name: 'Karan Singh',     dept: 'IT', deptFull: 'Information Technology', sem: 6, semFull: '6th Semester', section: 'B', roll: 'IT23084', email: 'karan@classtrack.demo',    phone: '9876543215', status: 'active' },
+    { id: 7,  rfid: '23BTRIS002', name: 'Arjun Singh',     dept: 'ECE', deptFull: 'Electronics & Communication', sem: 6, semFull: '6th Semester', section: 'A', roll: 'EC23002', email: 'arjun@classtrack.demo',    phone: '9876543216', status: 'active' },
+    { id: 8,  rfid: '23BTRIS003', name: 'Meera Krishnan',  dept: 'CSE', deptFull: 'Computer Science', sem: 6, semFull: '6th Semester', section: 'B', roll: 'CS23003', email: 'meera@classtrack.demo',    phone: '9876543217', status: 'inactive' },
+    { id: 9,  rfid: '23BTRIS004', name: 'Vikram Patel',    dept: 'MECH', deptFull: 'Mechanical Engineering', sem: 6, semFull: '6th Semester', section: 'A', roll: 'ME23004', email: 'vikram@classtrack.demo',   phone: '9876543218', status: 'active' },
+    { id: 10, rfid: '23BTRIS005', name: 'Aisha Khan',      dept: 'IT', deptFull: 'Information Technology', sem: 6, semFull: '6th Semester', section: 'C', roll: 'IT23005', email: 'aisha@classtrack.demo',    phone: '9876543219', status: 'active' },
+    { id: 11, rfid: '23BTRIS011', name: 'Divya Pillai',    dept: 'CSE', deptFull: 'Computer Science', sem: 6, semFull: '6th Semester', section: 'A', roll: 'CS23011', email: 'divya@classtrack.demo',    phone: '9876543220', status: 'active' },
+    { id: 12, rfid: '23BTRIS012', name: 'Ananya Bose',     dept: 'ECE', deptFull: 'Electronics & Communication', sem: 6, semFull: '6th Semester', section: 'B', roll: 'EC23012', email: 'ananya@classtrack.demo',   phone: '9876543221', status: 'active' },
+    { id: 13, rfid: '23BTRIS013', name: 'Siddharth Joshi', dept: 'IT', deptFull: 'Information Technology', sem: 6, semFull: '6th Semester', section: 'A', roll: 'IT23013', email: 'siddharth@classtrack.demo',phone: '9876543222', status: 'active' },
+    { id: 14, rfid: '23BTRIS014', name: 'Pooja Iyer',      dept: 'MECH', deptFull: 'Mechanical Engineering', sem: 6, semFull: '6th Semester', section: 'C', roll: 'ME23014', email: 'pooja@classtrack.demo',    phone: '9876543223', status: 'inactive' },
+    { id: 15, rfid: '23BTRIS015', name: 'Nivedita Roy',    dept: 'CSE', deptFull: 'Computer Science', sem: 6, semFull: '6th Semester', section: 'B', roll: 'CS23015', email: 'nivedita@classtrack.demo', phone: '9876543224', status: 'active' },
   ],
   attendance: [],
   recentScans: [],
@@ -260,4 +265,43 @@ CT_DATA.getInitials = function(name) {
 CT_DATA.getDeptColor = function(dept) {
   const map = { CSE: '#2563EB', ECE: '#7C3AED', IT: '#059669', MECH: '#D97706', ISE: '#06B6D4' };
   return map[dept] || '#6B7280';
+};
+
+CT_DATA.save = function() {
+  localStorage.setItem('ct_students', JSON.stringify(this.students));
+  localStorage.setItem('ct_attendance', JSON.stringify(this.attendance));
+  localStorage.setItem('ct_recentScans', JSON.stringify(this.recentScans));
+};
+
+CT_DATA.getStudentAttendancePct = function(rfid) {
+  const totalWorkingDays = 50;
+  const daysPresent = this.attendance.filter(a => a.rfid.toUpperCase() === rfid.toUpperCase() && a.status === 'present').length;
+  return Math.min(100, Math.round((daysPresent / totalWorkingDays) * 100));
+};
+
+CT_DATA.getPerformanceStatus = function(pct) {
+  if (pct >= 90) return { label: 'Excellent',     cls: 'ct-badge-success',  icon: 'bi-trophy-fill' };
+  if (pct >= 75) return { label: 'Good',           cls: 'ct-badge-primary',  icon: 'bi-patch-check-fill' };
+  if (pct >= 60) return { label: 'Average',        cls: 'ct-badge-warning',  icon: 'bi-dash-circle-fill' };
+  return           { label: 'Low Attendance',  cls: 'ct-badge-danger',   icon: 'bi-exclamation-triangle-fill' };
+};
+
+CT_DATA.getStudentMonthlyData = function(rfid) {
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const totals  = new Array(12).fill(0);
+  const present = new Array(12).fill(0);
+  this.attendance.forEach(a => {
+    if (a.rfid.toUpperCase() !== rfid.toUpperCase()) return;
+    const d = new Date(a.date);
+    const m = d.getMonth();
+    totals[m]++;
+    if (a.status === 'present') present[m]++;
+  });
+  // Only include months that have data
+  const labels = [];
+  const data   = [];
+  for (let i = 0; i < 12; i++) {
+    if (totals[i] > 0) { labels.push(months[i]); data.push(present[i]); }
+  }
+  return { labels, data };
 };

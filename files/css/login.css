@@ -448,3 +448,79 @@
   font-size: 0.78rem;
   color: var(--text-muted);
 }
+
+/* ── Role Toggle Tabs ─────────────────────────────────────────── */
+.role-toggle-tabs {
+  display: flex;
+  gap: 0;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 4px;
+  margin-bottom: 28px;
+  position: relative;
+}
+
+.role-tab {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: none;
+  background: transparent;
+  border-radius: calc(var(--radius-md) - 2px);
+  font-family: var(--font-base);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.22s ease;
+  white-space: nowrap;
+}
+
+.role-tab i {
+  font-size: 1rem;
+  transition: transform 0.22s ease;
+}
+
+.role-tab:hover:not(.active) {
+  color: var(--text-secondary);
+  background: var(--bg);
+}
+
+.role-tab.active {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(37,99,235,0.35);
+}
+
+.role-tab.active i {
+  transform: scale(1.1);
+}
+
+/* Professor demo hint */
+.prof-demo-hint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--primary-light, rgba(37,99,235,0.06));
+  border: 1px solid rgba(37,99,235,0.18);
+  border-radius: var(--radius-sm);
+  padding: 9px 14px;
+  font-size: 0.82rem;
+  color: var(--primary-dark, #1D4ED8);
+  margin-bottom: 18px;
+}
+.prof-demo-hint i { font-size: 0.95rem; flex-shrink: 0; color: var(--primary); }
+.prof-demo-hint strong { font-weight: 700; }
+
+/* Professor submit button accent */
+.auth-submit-btn.prof-btn {
+  background: linear-gradient(135deg, #7C3AED 0%, #2563EB 100%);
+  box-shadow: 0 4px 16px rgba(124,58,237,0.38);
+}
+.auth-submit-btn.prof-btn:hover {
+  box-shadow: 0 8px 24px rgba(124,58,237,0.5);
+}

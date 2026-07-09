@@ -140,6 +140,26 @@ function requireAuth() {
   return true;
 }
 
+function getCurrentUser() {
+  try {
+    return JSON.parse(sessionStorage.getItem('ct_user') || localStorage.getItem('ct_user') || '{}');
+  } catch(e) { return {}; }
+}
+
+function getCurrentRole() {
+  return sessionStorage.getItem('ct_role') || localStorage.getItem('ct_role') || 'student';
+}
+
+function requireRole(role) {
+  if (!requireAuth()) return false;
+  const actual = getCurrentRole();
+  if (actual !== role) {
+    window.location.href = 'login.html';
+    return false;
+  }
+  return true;
+}
+
 // ── Skeleton loader ───────────────────────────────────────────────
 function showSkeletons(container, rows = 5) {
   const html = Array.from({ length: rows }, () => `

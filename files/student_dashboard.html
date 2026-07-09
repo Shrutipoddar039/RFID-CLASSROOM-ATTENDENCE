@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — ClassTrack RFID</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <a href="dashboard.html" class="sidebar-brand">
+      <div class="sidebar-brand-icon"><i class="bi bi-broadcast"></i></div>
+      <div class="sidebar-brand-text">
+        <div class="sidebar-brand-name">ClassTrack</div>
+        <div class="sidebar-brand-tag">Enterprise</div>
+      </div>
+    </a>
+    
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-label">Main Menu</div>
+      
+      <a href="#" class="nav-item active" data-page="dashboard" data-tooltip="Dashboard">
+        <i class="bi bi-grid-1x2-fill nav-icon"></i>
+        <span class="nav-label">Dashboard</span>
+      </a>
+      
+      <a href="#" class="nav-item" data-page="rfid" data-tooltip="RFID Scan">
+        <i class="bi bi-sim-fill nav-icon"></i>
+        <span class="nav-label">RFID Scan</span>
+      </a>
+      
+      <div class="sidebar-section-label" style="margin-top: 15px;">Management</div>
+      
+      <a href="#" class="nav-item" data-page="students" data-tooltip="Students">
+        <i class="bi bi-people-fill nav-icon"></i>
+        <span class="nav-label">Students</span>
+      </a>
+      
+      <a href="#" class="nav-item" data-page="attendance" data-tooltip="Attendance">
+        <i class="bi bi-calendar-check-fill nav-icon"></i>
+        <span class="nav-label">Attendance</span>
+      </a>
+      
+      <a href="#" class="nav-item" data-page="reports" data-tooltip="Reports">
+        <i class="bi bi-bar-chart-line-fill nav-icon"></i>
+        <span class="nav-label">Reports</span>
+      </a>
+      
+      <a href="#" class="nav-item" data-page="myAttendance" id="navMyAttendance" data-tooltip="My Attendance" style="display: none;">
+        <i class="bi bi-calendar-check-fill nav-icon"></i>
+        <span class="nav-label">My Attendance</span>
+      </a>
+      
+      <div class="sidebar-section-label" style="margin-top: 15px;">System</div>
+      
+      <a href="#" class="nav-item" data-page="settings" data-tooltip="Settings">
+        <i class="bi bi-gear-fill nav-icon"></i>
+        <span class="nav-label">Settings</span>
+      </a>
+      
+      <a href="#" class="nav-item logout-item" id="logoutBtnNav" data-tooltip="Logout">
+        <i class="bi bi-box-arrow-right nav-icon"></i>
+        <span class="nav-label">Logout</span>
+      </a>
+    </nav>
+    
+    <div class="sidebar-footer">
+      <div class="sidebar-user" id="userMenuToggle">
+        <div class="ct-avatar ct-avatar-md">A</div>
+        <div class="sidebar-user-info">
+          <div class="sidebar-user-name">Admin User</div>
+          <div class="sidebar-user-role">Administrator</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Topbar -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-left">
+      <button class="sidebar-toggle-btn" id="sidebarToggle">
+        <i class="bi bi-list"></i>
+      </button>
+      <div class="topbar-search">
+        <i class="bi bi-search topbar-search-icon"></i>
+        <input type="text" placeholder="Search students, ID...">
+      </div>
+    </div>
+    <div class="topbar-right">
+      <button class="topbar-action" id="darkModeToggle">
+        <i class="bi bi-moon-stars"></i>
+      </button>
+      <button class="topbar-action" id="notifToggle">
+        <i class="bi bi-bell"></i>
+        <span class="notif-dot"></span>
+      </button>
+      
+      <div class="notif-dropdown" id="notifDropdown">
+        <div class="notif-header">
+          Notifications <a href="#">Mark all read</a>
+        </div>
+        <div id="notifList"></div>
+      </div>
+      
+      <div class="topbar-divider"></div>
+      <div class="topbar-user" id="topbarUserToggle">
+        <div class="topbar-user-info">
+          <div class="topbar-user-name">Admin</div>
+          <div class="topbar-user-role">Admin</div>
+        </div>
+        <div class="ct-avatar ct-avatar-sm">A</div>
+      </div>
+      
+      <div class="user-dropdown" id="userDropdown">
+        <div class="user-dropdown-header">
+          <div class="user-dropdown-name">Admin User</div>
+          <div class="user-dropdown-role">admin@classtrack.demo</div>
+        </div>
+        <button class="user-dropdown-item" onclick="app.navigate('settings')"><i class="bi bi-person"></i> Profile</button>
+        <button class="user-dropdown-item" onclick="app.navigate('settings')"><i class="bi bi-gear"></i> Settings</button>
+        <button class="user-dropdown-item danger" id="logoutBtnTop"><i class="bi bi-box-arrow-right"></i> Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content" id="mainContent">
+    <div class="content-area">
+      
+      <!-- Dashboard Section -->
+      <section id="dashboard" class="page-section active">
+        <div class="page-header">
+          <div class="page-header-left">
+            <h2 id="greetingMsg">Good Morning, Admin</h2>
+            <p>Here's what's happening with your classes today.</p>
+          </div>
+          <button class="btn-ct-primary ripple" onclick="app.navigate('rfid')">
+            <i class="bi bi-sim me-2"></i> Scan RFID
+          </button>
+        </div>
+        
+        <div id="studentDashboardDetails" style="display: none;" class="mb-4"></div>
+        
+        <div class="stats-grid">
+          <div class="stat-card stat-card-primary">
+            <div class="stat-card-header">
+              <div class="stat-card-icon"><i class="bi bi-people-fill"></i></div>
+              <div class="stat-card-trend up"><i class="bi bi-arrow-up-short"></i> Active</div>
+            </div>
+            <div class="stat-card-value" id="dashTotalStudents">0</div>
+            <div class="stat-card-label">Total Students</div>
+          </div>
+          
+          <div class="stat-card stat-card-success">
+            <div class="stat-card-header">
+              <div class="stat-card-icon"><i class="bi bi-person-check-fill"></i></div>
+            </div>
+            <div class="stat-card-value" id="dashPresent">0</div>
+            <div class="stat-card-label">Present Today</div>
+          </div>
+          
+          <div class="stat-card stat-card-danger">
+            <div class="stat-card-header">
+              <div class="stat-card-icon"><i class="bi bi-person-x-fill"></i></div>
+            </div>
+            <div class="stat-card-value" id="dashAbsent">0</div>
+            <div class="stat-card-label">Absent Today</div>
+          </div>
+          
+          <div class="stat-card stat-card-warning">
+            <div class="stat-card-header">
+              <div class="stat-card-icon"><i class="bi bi-percent"></i></div>
+            </div>
+            <div class="stat-card-value" id="dashAttPct">0%</div>
+            <div class="stat-card-label">Overall Attendance</div>
+            <div class="ct-progress mt-3">
+              <div class="ct-progress-bar" id="dashAttBar" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="ct-divider"></div>
+        
+        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: var(--spacing-lg);">
+          <div class="ct-card chart-card">
+            <div class="chart-card-header">
+              <div>
+                <div class="chart-card-title">Weekly Attendance</div>
+                <div class="chart-card-sub">Last 7 days overview</div>
+              </div>
+            </div>
+            <div class="chart-wrap" style="height: 300px;">
+              <canvas id="dashLineChart"></canvas>
+            </div>
+          </div>
+          
+          <div class="ct-card chart-card">
+            <div class="chart-card-header">
+              <div>
+                <div class="chart-card-title">Recent Scans</div>
+                <div class="chart-card-sub">Live feed from scanner</div>
+              </div>
+            </div>
+            <div class="activity-feed" id="recentScansFeed"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RFID Scan Section -->
+      <section id="rfid" class="page-section">
+        <div class="page-header">
+          <div class="page-header-left">
+            <h2>RFID Scan Console</h2>
+            <p>Mark attendance in real-time</p>
+          </div>
+        </div>
+        
+        <div class="rfid-scan-page">
+          <div class="rfid-scan-card">
+            <div class="rfid-anim-ring">
+              <div class="rfid-anim-inner"><i class="bi bi-wifi"></i></div>
+            </div>
+            <div class="rfid-scan-title">Awaiting Card...</div>
+            <div class="rfid-scan-sub">Tap your RFID card to the reader</div>
+            
+            <div class="rfid-scan-options mb-4 d-flex justify-content-center gap-3">
+              <button class="btn btn-outline-primary active" id="btnManualScanner" onclick="app.toggleScanner('manual')">Manual RFID</button>
+              <button class="btn btn-outline-primary" id="btnCameraScanner" onclick="app.toggleScanner('camera')">Camera Scanner</button>
+            </div>
+
+            <div id="manualScannerContainer">
+              <form id="rfidForm" onsubmit="event.preventDefault(); app.handleScan();">
+                <div class="rfid-input-group">
+                  <input type="text" id="rfidInput" placeholder="Enter Student RFID / USN (Example: 23BTRIS039)" required autocomplete="off">
+                  <button type="submit" class="rfid-scan-btn ripple">Mark</button>
+                </div>
+              </form>
+              <div class="section-label text-start mb-2 mt-3">Test Cards (Demo)</div>
+              <div class="quick-rfid-grid" id="testCardsGrid"></div>
+            </div>
+
+            <div id="cameraScannerContainer" style="display: none;">
+              <div class="camera-preview-container position-relative mb-3 mx-auto" style="width: 100%; max-width: 320px; aspect-ratio: 4/3; background: #000; border-radius: 12px; overflow: hidden; border: 2px solid var(--primary-color);">
+                <video id="cameraPreview" autoplay playsinline style="width: 100%; height: 100%; object-fit: cover;"></video>
+                <div class="camera-overlay position-absolute w-100 h-100 top-0 start-0 d-flex flex-column justify-content-center align-items-center" style="pointer-events: none;">
+                  <div style="width: 200px; height: 150px; border: 2px dashed rgba(255,255,255,0.7); border-radius: 8px; box-shadow: 0 0 0 4000px rgba(0,0,0,0.4);"></div>
+                  <div class="mt-3 text-white small fw-bold" style="text-shadow: 0 1px 3px rgba(0,0,0,0.8);">Position Card in Frame</div>
+                </div>
+              </div>
+              <button class="btn-ct-primary ripple" id="btnSimulateCameraScan" onclick="app.simulateCameraScan()">Simulate Scan</button>
+            </div>
+            
+            <div id="scanResult" class="scan-result"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Students Section -->
+      <section id="students" class="page-section">
+        <div class="page-header">
+          <div class="page-header-left">
+            <h2>Students Management</h2>
+            <p>Manage all registered students</p>
+          </div>
+          <button class="btn-ct-primary ripple" onclick="openModal('addStudentModal')">
+            <i class="bi bi-plus-lg me-2"></i> Add Student
+          </button>
+        </div>
+        
+        <div class="ct-card p-0">
+          <div class="p-3 toolbar border-bottom">
+            <div class="toolbar-search">
+              <i class="bi bi-search"></i>
+              <input type="text" id="studentSearch" placeholder="Search by name, roll no, or RFID...">
+            </div>
+            <select class="toolbar-select" id="deptFilter">
+              <option value="all">All Departments</option>
+              <option value="CSE">Computer Science</option>
+              <option value="ECE">Electronics</option>
+              <option value="IT">Information Tech</option>
+              <option value="MECH">Mechanical</option>
+            </select>
+          </div>
+          <div class="ct-table-wrapper border-0">
+            <table class="ct-table">
+              <thead>
+                <tr>
+                  <th>Student</th>
+                  <th>Roll No</th>
+                  <th>Department</th>
+                  <th>RFID Tag</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="studentsTableBody"></tbody>
+            </table>
+          </div>
+          <div class="ct-pagination">
+            <div class="ct-pagination-info">Showing <span id="studentCount">0</span> students</div>
+            <div class="ct-pagination-btns">
+              <button class="ct-page-btn" disabled><i class="bi bi-chevron-left"></i></button>
+              <button class="ct-page-btn active">1</button>
+              <button class="ct-page-btn">2</button>
+              <button class="ct-page-btn"><i class="bi bi-chevron-right"></i></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Attendance Section -->
+      <section id="attendance" class="page-section">
+        <div class="page-header">
+          <div class="page-header-left">
+            <h2>Attendance Logs</h2>
+            <p>Detailed view of all attendance records</p>
+          </div>
+          <button class="btn-ct-secondary ripple"><i class="bi bi-download me-2"></i> Export CSV</button>
+        </div>
+        
+        <div class="ct-card p-0">
+          <div class="p-3 toolbar border-bottom">
+            <div class="toolbar-search">
+              <i class="bi bi-search"></i>
+              <input type="text" id="attSearch" placeholder="Search logs...">
+            </div>
+            <input type="date" class="toolbar-select" id="attDate" value="2026-07-08">
+          </div>
+          <div class="ct-table-wrapper border-0">
+            <table class="ct-table">
+              <thead>
+                <tr>
+                  <th>Date & Time</th>
+                  <th>Student Name</th>
+                  <th>Department</th>
+                  <th>RFID UID</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="attendanceTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- My Attendance Section (Student-only) -->
+      <section id="myAttendance" class="page-section">
+        <div class="page-header">
+          <div class="page-header-left">
+            <h2>My Attendance Report</h2>
+            <p>Track your academic attendance progress</p>
+          </div>
+        </div>
+        
+        <div class="stats-grid mb-4">
+          <div class="stat-card stat-card-primary">
+            <div class="stat-card-header">
+              <div class="stat-card-icon"><i class="bi bi-calendar-range"></i></div>
+            </div>
+            <div class="stat-card-value" id="myWorkingDays">50</div>
+            <div class="stat-card-label">Total Working Days</div>
+          </div>
+          
+          <div class="stat-card stat-card-success">
+            <div class="stat-card-header">
+              <div class="stat-card-icon"><i class="bi bi-calendar-check"></i></div>
+            </div>
+            <div class="stat-card-value" id="myPresentDays">0</div>
+            <div class="stat-card-label">Days Present</div>
+          </div>
+          
+          <div class="stat-card stat-card-danger">
+            <div class="stat-card-header">
+              <div class="stat-card-icon"><i class="bi bi-calendar-x"></i></div>
+            </div>
+            <div class="stat-card-value" id="myAbsentDays">0</div>
+            <div class="stat-card-label">Days Absent</div>
+          </div>
+          
+          <div class="stat-card stat-card-warning">
+            <div class="stat-card-header">
+              <div class="stat-card-icon"><i class="bi bi-percent"></i></div>
+            </div>
+            <div class="stat-card-value" id="myAttPct">0%</div>
+            <div class="stat-card-label">Attendance Percentage</div>
+            <div class="ct-progress mt-3">
+              <div class="ct-progress-bar" id="myAttBar" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="ct-card p-0">
+          <div class="p-3 border-bottom">
+            <h5 class="m-0 text-primary-color" style="font-weight: 600;">My Attendance History</h5>
+          </div>
+          <div class="ct-table-wrapper border-0">
+            <table class="ct-table">
+              <thead>
+                <tr>
+                  <th>Date & Time</th>
+                  <th>Department</th>
+                  <th>Semester</th>
+                  <th>RFID Tag / USN</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="myAttendanceTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Reports Section -->
+      <section id="reports" class="page-section">
+        <div class="page-header">
+          <div class="page-header-left">
+            <h2>Analytics & Reports</h2>
+            <p>Comprehensive attendance data visualization</p>
+          </div>
+        </div>
+        
+        <div class="report-stat-row">
+          <div class="report-stat">
+            <div class="report-stat-value">91%</div>
+            <div class="report-stat-label">Average Weekly</div>
+          </div>
+          <div class="report-stat">
+            <div class="report-stat-value">CSE</div>
+            <div class="report-stat-label">Highest Attendance</div>
+          </div>
+          <div class="report-stat">
+            <div class="report-stat-value">142</div>
+            <div class="report-stat-label">Total Scans Today</div>
+          </div>
+          <div class="report-stat">
+            <div class="report-stat-value">12</div>
+            <div class="report-stat-label">Low Attendance Alerts</div>
+          </div>
+        </div>
+        
+        <div class="reports-chart-grid">
+          <div class="ct-card chart-card">
+            <div class="chart-card-header">
+              <div class="chart-card-title">Department Wise Distribution</div>
+            </div>
+            <div class="chart-wrap" style="height: 300px;">
+              <canvas id="deptPieChart"></canvas>
+            </div>
+          </div>
+          <div class="ct-card chart-card">
+            <div class="chart-card-header">
+              <div class="chart-card-title">Monthly Trend</div>
+            </div>
+            <div class="chart-wrap" style="height: 300px;">
+              <canvas id="monthlyTrendChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Settings Section -->
+      <section id="settings" class="page-section">
+        <div class="page-header">
+          <div class="page-header-left">
+            <h2>System Settings</h2>
+            <p>Manage your account and application preferences</p>
+          </div>
+        </div>
+        
+        <div class="settings-grid">
+          <div class="settings-profile-card">
+            <div class="settings-avatar-wrap">
+              <div class="ct-avatar ct-avatar-xl">A</div>
+              <div class="settings-avatar-edit"><i class="bi bi-pencil-fill"></i></div>
+            </div>
+            <div class="settings-name">Admin User</div>
+            <div class="settings-role">Administrator</div>
+            <div class="ct-divider" style="margin: 16px 0;"></div>
+            <div style="font-size: 0.8rem; color: var(--text-secondary); text-align: left; line-height: 2;">
+              <div><i class="bi bi-envelope me-2"></i> admin@classtrack.demo</div>
+              <div><i class="bi bi-telephone me-2"></i> +91 9876543210</div>
+              <div><i class="bi bi-building me-2"></i> Main Campus</div>
+            </div>
+          </div>
+          
+          <div class="settings-panel">
+            <!-- Profile Settings Form -->
+            <form id="settingsForm" onsubmit="event.preventDefault(); app.handleSettingsSubmit();">
+              <div class="settings-section">
+                <div class="settings-section-title"><i class="bi bi-person-fill-gear"></i> Edit Profile Details</div>
+                <div class="row mb-3">
+                  <div class="col-md-6">
+                    <label class="form-label text-secondary small fw-bold">Email Address</label>
+                    <input type="email" id="settingsEmail" class="ct-input" required>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label text-secondary small fw-bold">Mobile Number</label>
+                    <input type="tel" id="settingsPhone" class="ct-input" required>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="settings-section">
+                <div class="settings-section-title"><i class="bi bi-shield-lock-fill"></i> Change Password</div>
+                <div class="row mb-3">
+                  <div class="col-md-6">
+                    <label class="form-label text-secondary small fw-bold">New Password</label>
+                    <input type="password" id="settingsPassword" class="ct-input" placeholder="Enter new password (optional)">
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label text-secondary small fw-bold">Confirm New Password</label>
+                    <input type="password" id="settingsConfirmPassword" class="ct-input" placeholder="Confirm new password">
+                  </div>
+                </div>
+              </div>
+              
+              <div class="d-flex justify-content-end mt-4">
+                <button type="submit" class="btn-ct-primary ripple"><i class="bi bi-save me-2"></i>Save Profile Changes</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<!-- Add Student Modal -->
+<div class="ct-modal-overlay" id="addStudentModal">
+  <div class="ct-modal">
+    <div class="ct-modal-header">
+      <div class="ct-modal-title">Add New Student</div>
+      <button class="ct-modal-close" onclick="closeModal('addStudentModal')"><i class="bi bi-x"></i></button>
+    </div>
+    <form id="addStudentForm" onsubmit="event.preventDefault(); app.handleAddStudentSubmit();">
+      <div class="mb-3">
+        <label class="form-label text-secondary small fw-bold">Full Name</label>
+        <input type="text" id="addStudentName" class="ct-input" required placeholder="e.g. John Doe">
+      </div>
+      <div class="row mb-3">
+        <div class="col">
+          <label class="form-label text-secondary small fw-bold">Roll Number</label>
+          <input type="text" id="addStudentRoll" class="ct-input" required placeholder="e.g. CS24001">
+        </div>
+        <div class="col">
+          <label class="form-label text-secondary small fw-bold">Department</label>
+          <select id="addStudentDept" class="ct-select">
+            <option value="CSE">CSE</option>
+            <option value="ECE">ECE</option>
+            <option value="IT">IT</option>
+            <option value="MECH">MECH</option>
+            <option value="ISE">ISE</option>
+          </select>
+        </div>
+      </div>
+      <div class="mb-4">
+        <label class="form-label text-secondary small fw-bold">RFID UID / USN</label>
+        <div class="d-flex gap-2">
+          <input type="text" id="addStudentRFID" class="ct-input" required placeholder="Scan card or enter manually">
+          <button type="button" class="btn-ct-secondary px-3" onclick="document.getElementById('addStudentRFID').value='23BTRIS' + Math.floor(100+Math.random()*900);"><i class="bi bi-wifi"></i></button>
+        </div>
+      </div>
+      <div class="d-flex justify-content-end gap-2">
+        <button type="button" class="btn-ct-secondary" onclick="closeModal('addStudentModal')">Cancel</button>
+        <button type="submit" class="btn-ct-primary ripple">Add Student</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Student Profile Modal -->
+<div class="ct-modal-overlay" id="studentProfileModal">
+  <div class="ct-modal" style="max-width: 800px; width: 90%;">
+    <div class="ct-modal-header">
+      <div class="ct-modal-title">Student Performance</div>
+      <button class="ct-modal-close" onclick="closeModal('studentProfileModal')"><i class="bi bi-x"></i></button>
+    </div>
+    <div class="ct-modal-body p-0">
+      <div id="studentProfileContent" class="p-3">
+        <!-- Injected via JS -->
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ct-toast-container" id="toastContainer"></div>
+
+<script src="js/data.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

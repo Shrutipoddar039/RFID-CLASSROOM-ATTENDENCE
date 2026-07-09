@@ -116,36 +116,44 @@
           <p>Sign in to manage attendance, students and reports.</p>
         </div>
 
-        <!-- Form -->
-        <form id="loginForm" novalidate autocomplete="off">
-          <div id="loginAlertContainer" class="mb-3"></div>
+        <!-- ── Role Toggle Tabs ── -->
+        <div class="role-toggle-tabs" id="roleToggleTabs">
+          <button type="button" class="role-tab active" id="tabStudent" onclick="switchRole('student')">
+            <i class="bi bi-mortarboard-fill"></i>
+            <span>Student Login</span>
+          </button>
+          <button type="button" class="role-tab" id="tabProfessor" onclick="switchRole('professor')">
+            <i class="bi bi-person-badge-fill"></i>
+            <span>Professor Login</span>
+          </button>
+        </div>
 
-          <!-- Username -->
-          <div class="auth-field" id="usernameField">
-            <label for="username">Student Full Name</label>
+        <!-- ── Student Login Form ── -->
+        <form id="studentLoginForm" novalidate autocomplete="off">
+          <div id="studentAlertContainer" class="mb-3"></div>
+
+          <!-- Student Full Name -->
+          <div class="auth-field" id="studentNameField">
+            <label for="studentName">Student Full Name</label>
             <div class="input-wrap">
               <i class="bi bi-person input-icon"></i>
-              <input type="text" id="username" name="username"
+              <input type="text" id="studentName" name="studentName"
                      placeholder="Enter your full name"
-                     autocomplete="username" required>
+                     autocomplete="name" required>
             </div>
-            <div class="auth-field-error" id="usernameError">Please enter your student full name.</div>
+            <div class="auth-field-error" id="studentNameError">Please enter your student full name.</div>
           </div>
 
-          <!-- Password -->
-          <div class="auth-field" id="passwordField">
-            <label for="password">Student USN / RFID ID</label>
+          <!-- Student USN / RFID ID -->
+          <div class="auth-field" id="studentUsnField">
+            <label for="studentUsn">Student USN / RFID ID</label>
             <div class="input-wrap">
-              <i class="bi bi-lock input-icon"></i>
-              <input type="password" id="password" name="password"
+              <i class="bi bi-credit-card input-icon"></i>
+              <input type="text" id="studentUsn" name="studentUsn"
                      placeholder="Enter your USN (Example: 23BTRIS039)"
-                     autocomplete="current-password" required minlength="4">
-              <button type="button" class="input-toggle" id="passwordToggle"
-                      aria-label="Toggle password visibility">
-                <i class="bi bi-eye" id="toggleIcon"></i>
-              </button>
+                     autocomplete="off" required>
             </div>
-            <div class="auth-field-error" id="passwordError">Please enter your USN.</div>
+            <div class="auth-field-error" id="studentUsnError">Please enter your USN / RFID ID.</div>
           </div>
 
           <!-- Remember + Forgot -->
@@ -154,38 +162,73 @@
               <input type="checkbox" id="rememberMe">
               Remember me
             </label>
-            <button type="button" class="auth-forgot" id="forgotBtn">Forgot password?</button>
+            <button type="button" class="auth-forgot" id="forgotBtnStudent">Forgot details?</button>
           </div>
 
           <!-- Submit -->
-          <button type="submit" class="auth-submit-btn ripple" id="loginBtn">
+          <button type="submit" class="auth-submit-btn ripple" id="studentLoginBtn">
             <div class="spinner"></div>
             <span class="btn-text">
-              <i class="bi bi-arrow-right-circle me-2"></i>Sign in
+              <i class="bi bi-arrow-right-circle me-2"></i>Sign In as Student
             </span>
           </button>
 
-          <!-- Register Link -->
-          <div class="text-center mt-3 mb-3" style="font-size: 0.85rem; color: var(--text-secondary);">
-            New Student? <a href="register.html" class="text-primary fw-semibold text-decoration-none">Register Now</a>
+        </form>
+
+        <!-- ── Professor Login Form ── -->
+        <form id="professorLoginForm" novalidate autocomplete="off" style="display:none;">
+          <div id="professorAlertContainer" class="mb-3"></div>
+
+          <!-- Professor ID -->
+          <div class="auth-field" id="profIdField">
+            <label for="profId">Professor ID</label>
+            <div class="input-wrap">
+              <i class="bi bi-person-badge input-icon"></i>
+              <input type="text" id="profId" name="profId"
+                     placeholder="Enter Professor ID"
+                     autocomplete="username" required>
+            </div>
+            <div class="auth-field-error" id="profIdError">Please enter your Professor ID.</div>
           </div>
 
-          <!-- Demo Credentials Card -->
-          <div class="card border-info bg-light-subtle mb-3">
-            <div class="card-body p-3">
-              <h6 class="card-title text-info d-flex align-items-center gap-2 mb-2" style="font-size: 0.85rem; font-weight: 600;">
-                <i class="bi bi-info-circle-fill"></i> Demo Student Accounts
-              </h6>
-              <div class="row g-2 text-muted" style="font-size: 0.78rem; font-family: var(--font-base); line-height: 1.4;">
-                <div class="col-6"><strong>Shruti Rao</strong><br><span class="text-secondary font-monospace" style="font-size:0.72rem;">23BTRIS039</span></div>
-                <div class="col-6"><strong>Aarav Sharma</strong><br><span class="text-secondary font-monospace" style="font-size:0.72rem;">23BTRIS021</span></div>
-                <div class="col-6"><strong>Priya Patel</strong><br><span class="text-secondary font-monospace" style="font-size:0.72rem;">23BTRIS045</span></div>
-                <div class="col-6"><strong>Rohan Verma</strong><br><span class="text-secondary font-monospace" style="font-size:0.72rem;">23BTRIS067</span></div>
-                <div class="col-6"><strong>Sneha Reddy</strong><br><span class="text-secondary font-monospace" style="font-size:0.72rem;">23BTRIS102</span></div>
-                <div class="col-6"><strong>Karan Singh</strong><br><span class="text-secondary font-monospace" style="font-size:0.72rem;">23BTRIS084</span></div>
-              </div>
+          <!-- Password -->
+          <div class="auth-field" id="profPasswordField">
+            <label for="profPassword">Password</label>
+            <div class="input-wrap">
+              <i class="bi bi-lock input-icon"></i>
+              <input type="password" id="profPassword" name="profPassword"
+                     placeholder="Enter your password"
+                     autocomplete="current-password" required minlength="4">
+              <button type="button" class="input-toggle" id="profPasswordToggle"
+                      aria-label="Toggle password visibility">
+                <i class="bi bi-eye" id="profToggleIcon"></i>
+              </button>
             </div>
+            <div class="auth-field-error" id="profPasswordError">Please enter your password.</div>
           </div>
+
+          <!-- Demo hint -->
+          <div class="prof-demo-hint">
+            <i class="bi bi-info-circle-fill"></i>
+            <span>Demo: ID <strong>professor</strong> · Password <strong>prof123</strong></span>
+          </div>
+
+          <!-- Remember + Forgot -->
+          <div class="auth-meta-row">
+            <label class="auth-remember">
+              <input type="checkbox" id="rememberProf">
+              Remember me
+            </label>
+            <button type="button" class="auth-forgot" id="forgotBtnProf">Forgot password?</button>
+          </div>
+
+          <!-- Submit -->
+          <button type="submit" class="auth-submit-btn ripple prof-btn" id="professorLoginBtn">
+            <div class="spinner"></div>
+            <span class="btn-text">
+              <i class="bi bi-arrow-right-circle me-2"></i>Sign In as Professor
+            </span>
+          </button>
 
         </form>
 
